@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Ayona ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  font-family: Arial, sans-serif;
+  text-align:center;
+  color:white;
+
+  background: linear-gradient(45deg,
+    #405DE6,
+    #5851DB,
+    #833AB4,
+    #C13584,
+    #E1306C,
+    #FD1D1D,
+    #F56040,
+    #FCAF45
+  );
+  background-size: 400% 400%;
+  animation: bgMove 8s ease infinite;
+}
+
+@keyframes bgMove {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+.container {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+h1 {
+  font-size:42px;
+  margin-bottom:10px;
+}
+
+h2 {
+  font-size:28px;
+  margin-bottom:20px;
+}
+
+button {
+  padding:12px 25px;
+  margin:10px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.yes {
+  background:#ff0066;
+  color:white;
+}
+
+.no {
+  background:#222;
+  color:white;
+  position:absolute;
+}
+
+button:hover {
+  transform:scale(1.1);
+}
+
+.fall {
+  position:absolute;
+  top:-50px;
+  font-size:25px;
+  animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity:0;
+  }
+}
+
+/* WhatsApp Button */
+.whatsapp {
+  position:fixed;
+  width:65px;
+  height:65px;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 20px rgba(0,0,0,0.5);
+  z-index:1000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>For Ayona ❤️</h1>
+  <h2>Will You Be My Valentine? 💖</h2>
+  <button class="yes" onclick="loveRain()">YES ❤️</button>
+  <button class="no" onclick="moveNo(this)">NO 😜</button>
+</div>
+
+<script>
+function moveNo(btn) {
+  btn.style.left = Math.random() * 80 + "%";
+  btn.style.top = Math.random() * 80 + "%";
+}
+
+function loveRain() {
+  for (let i = 0; i < 120; i++) {
+    const item = document.createElement("div");
+    item.className = "fall";
+    item.innerHTML = Math.random() > 0.5 ? "💖" : "🌹";
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (Math.random() * 25 + 20) + "px";
+    document.body.appendChild(item);
+
+    setTimeout(() => {
+      item.remove();
+    }, 4000);
+  }
+}
+</script>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/918086888626" target="_blank" class="whatsapp">
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" width="35">
+</a>
+
+</body>
+</html>
